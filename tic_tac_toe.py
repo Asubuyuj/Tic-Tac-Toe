@@ -5,6 +5,10 @@ def DisplayBoard(gridList):
         if index < 2:
             print(9*"-")
 
+def CreateGameGrid():
+    newGrid = [[str(row*3 + col + 1) for col in range(3)] for row in range(3)]
+    return newGrid
+
 def WinnerCheck(gridList) -> bool:
     #checking rows, cols and diagonals for winners
     if gridList[0][0] == gridList[0][1] == gridList[0][2]:
@@ -30,7 +34,7 @@ def PlayGame():
     #creating X and 0 options
     currentPlayer = {1: "Player 1 (X)", 2: "Player 2 (O)"}
     #creating basic 3x3 grid
-    gameGrid = [[str(row*3 + col + 1) for col in range(3)] for row in range(3)]
+    gameGrid = CreateGameGrid()
 
     #creating dictionary of coordiates
     mainCoordinates = {"1":(0,0), "2":(0,1), "3":(0,2), 
@@ -78,5 +82,5 @@ def main():
 
     PlayGame()
 
-main()
-
+if __name__ == "__main__":
+    main()
